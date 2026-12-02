@@ -1,22 +1,13 @@
-<html>
-    <head>
-        <title>Django Girls blog</title>
-    </head>
-    <body>
-        <header>
-            <h1><a href="/">Django Girls Blog</a></h1>
-        </header>
+{% extends 'blog/base.html' %}
 
-        <article>
-            <time>published: 24.11.2026</time>
-            <h2><a href="">My first post</a></h2>
-            <p>This is my first Django blog post!</p>
+{% block content %}
+    {% for post in posts %}
+        <article class="post">
+            <time class="date">
+                {{ post.published_date }}
+            </time>
+            <h2><a href="">{{ post.title }}</a></h2>
+            <p>{{ post.text|linebreaksbr }}</p>
         </article>
-
-        <article>
-            <time>published: 24.11.2026</time>
-            <h2><a href="">My second post</a></h2>
-            <p>I am learning how to create websites using Django and Python.</p>
-        </article>
-    </body>
-</html>
+    {% endfor %}
+{% endblock %}
